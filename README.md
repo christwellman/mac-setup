@@ -229,7 +229,7 @@ brew install --cask iterm2
 
 Current actual profile settings (Default profile):
 
-* Font -> Monaco 12
+* Font -> MesloLGM Nerd Font 12 (installed by install.sh; oh-my-posh prompt icons show as `?` boxes without a Nerd Font)
 * Working Directory -> fixed to home directory (an earlier preference had this set to "reuse previous session's directory" — change under Profiles -> Default -> General if you want that back)
 * Foreground color -> a light gray (not the lime green documented previously)
 

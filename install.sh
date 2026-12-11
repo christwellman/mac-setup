@@ -91,6 +91,15 @@ if [ -n "$PROFILE" ]; then
   # direct download), take over managing it instead of erroring out.
   install_from "install --cask --adopt" "$REPO_DIR/brew-casks-common.txt" "$REPO_DIR/brew-casks-$PROFILE.txt"
 
+  # zsh-syntax-highlighting: zshrc-common.zsh loads it only if present
+  zsh_hl="$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
+  if [ -d "$HOME/.oh-my-zsh" ] && [ ! -d "$zsh_hl" ]; then
+    echo
+    echo "Installing zsh-syntax-highlighting"
+    git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting "$zsh_hl" ||
+      echo "WARNING: zsh-syntax-highlighting clone failed — continuing." >&2
+  fi
+
   if command -v code >/dev/null; then
     echo
     echo "Installing VS Code extensions for profile: $PROFILE"

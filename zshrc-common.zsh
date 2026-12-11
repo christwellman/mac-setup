@@ -16,7 +16,7 @@ if [[ -n "${HOMEBREW_PREFIX:-}" ]] || type brew &>/dev/null; then
   FPATH="${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh-completions:$FPATH"
 fi
 
-plugins=(git colorize warhol)
+plugins=(git colorize)
 # Custom plugin: only load it where it's installed (avoids an OMZ warning)
 [[ -d "$ZSH/custom/plugins/zsh-syntax-highlighting" ]] && plugins+=(zsh-syntax-highlighting)
 source "$ZSH/oh-my-zsh.sh"
